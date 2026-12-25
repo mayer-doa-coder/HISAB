@@ -1,0 +1,12 @@
+# The four archived Markdown sources have mixed line endings and byte-level checksums.
+/HISAB_Complete_Project_Research.md -text
+/android/gradlew text eol=lf
+/android/gradlew.bat text eol=crlf
+/android/gradle/wrapper/gradle-wrapper.jar binary
+*.kt text eol=lf
+*.kts text eol=lf
+*.lockfile text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.ttf binary
+/android/app/src/main/assets/licenses/*-OFL.txt -text

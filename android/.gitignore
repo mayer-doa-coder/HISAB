@@ -1,0 +1,8 @@
+.gradle/
+.kotlin/
+.idea/
+local.properties
+build/
+
+# Generated IDE output. Gradle source lives in src/.
+/domain/bin/

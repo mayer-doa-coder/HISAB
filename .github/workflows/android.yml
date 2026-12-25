@@ -1,0 +1,77 @@
+name: Android checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'scripts/*android*.py'
+      - 'research/fixtures/low-stock.csv'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'scripts/*android*.py'
+      - 'research/fixtures/low-stock.csv'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+    inputs:
+      device_tests:
+        description: Run the Compose suite on an Android 8.0 emulator
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Select JDK 21 and check the Android SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/36.0.0/aapt2" ]]; then
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          fi
+
+      - name: Clean build, translations, lint and JVM tests
+        run: >-
+          sh android/gradlew -p android --no-daemon --max-workers=2
+          clean check :app:lintDebug :app:lintPreview :app:lintRelease
+          :app:assembleDebug :app:assemblePreview :app:assembleRelease
+          :app:assemblePreviewAndroidTest
+
+      - name: Check all APK identities and preview isolation
+        run: python3 scripts/check_android_identity.py
+
+      - name: Prove that missing translations fail in each language
+        run: python3 scripts/test_android_translations.py -v
+
+      - name: Allow the runner user to access KVM
+        if: github.event_name == 'workflow_dispatch' && inputs.device_tests
+        run: sudo chown "$(id -u)" /dev/kvm
+
+      - name: Run Compose tests on API 26
+        if: github.event_name == 'workflow_dispatch' && inputs.device_tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 26
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: sh android/gradlew -p android --no-daemon --max-workers=2 :app:connectedPreviewAndroidTest

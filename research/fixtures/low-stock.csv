@@ -1,0 +1,14 @@
+case,onHand,minimum,demandBeforeDelivery,expected
+preview-before,6000,5000,,NO_ALERT
+preview-after,5000,5000,,MANUAL
+above-both,16000,5000,15000,NO_ALERT
+equal-demand,15000,5000,15000,NO_ALERT
+below-demand,10000,5000,15000,FORECAST
+both-reasons,5000,5000,15000,BOTH
+equal-to-both,5000,5000,5000,MANUAL
+no-minimum,4999,,5000,FORECAST
+no-comparison,10000,,,UNAVAILABLE
+uncounted,,5000,15000,UNCOUNTED
+confirmed-zero,0,0,,MANUAL
+negative,-1000,0,,MANUAL
+above-minimum-by-one,5001,5000,,NO_ALERT

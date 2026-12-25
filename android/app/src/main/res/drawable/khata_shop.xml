@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A neighbourhood grocer in two inks, printed on the red ledger cover. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="142dp" android:height="86dp"
+    android:viewportWidth="142" android:viewportHeight="86">
+    <path android:fillColor="#6B1120"
+        android:pathData="M2,78 L2,55 L12,55 L12,37 L25,37 L25,44 L38,44 L38,78 Z M100,78 L100,36 L119,36 L119,48 L132,48 L132,60 L140,60 L140,78 Z" />
+    <path android:fillColor="#F3BC72"
+        android:pathData="M95,21 a15,15 0,1 1,30,0 a15,15 0,1 1,-30,0 Z" />
+    <path android:strokeColor="#FFE4AB" android:strokeWidth="1.4" android:strokeLineCap="round"
+        android:pathData="M9,28 H30 M15,23 H31 M114,28 H134 M119,24 H128 M47,8 Q51,8 53,12 Q55,8 59,8 M34,14 Q37,14 39,17 Q41,14 44,14 M3,78 H139 M25,82 H113" />
+    <path android:strokeColor="#FFE4AB" android:strokeWidth="1.7" android:strokeLineJoin="round"
+        android:fillColor="#601422" android:pathData="M35,35 H107 V78 H35 Z M38,21 V16 H104 V21 Z M31,78 V74 H111 V78 Z"/>
+    <path android:strokeColor="#F3BC72" android:strokeWidth="1.4"
+        android:pathData="M41,40 V74 M101,40 V74 M66,40 V62 M41,52 H66 M43,62 H99 V74 H43 Z M47,66 H95 V70 H47 Z"/>
+    <!-- Tea tins, bottles and a balance scale on the counter. -->
+    <path android:fillColor="#FFE4AB" android:pathData="M44,51 V46 H49 V51 Z M51,51 V44 H56 V51 Z M58,51 V46 H63 V51 Z M45,61 V57 L46,56 V54 H48 V56 L49,57 V61 Z M51,61 V57 L52,56 V54 H54 V56 L55,57 V61 Z M58,61 V55 H63 V61 Z M79,61 V59 H88 V61 Z M69,54 H79 Q74,62 69,54 M88,54 H98 Q93,62 88,54"/>
+    <path android:strokeColor="#FFE4AB" android:strokeWidth="1.25" android:strokeLineCap="round" android:pathData="M83.5,44 V59 M72,46 H95 M70,54 L74,46 L78,54 M89,54 L93,46 L97,54"/>
+    <!-- Scalloped fabric awning. -->
+    <path android:fillColor="#B33B39" android:strokeColor="#FFE4AB" android:strokeWidth="1.7" android:strokeLineJoin="round"
+        android:pathData="M37,21 H105 L116,35 Q116,42 111,42 Q106,42 106,35 Q106,42 101,42 Q96,42 96,35 Q96,42 91,42 Q86,42 86,35 Q86,42 81,42 Q76,42 76,35 Q76,42 71,42 Q66,42 66,35 Q66,42 61,42 Q56,42 56,35 Q56,42 51,42 Q46,42 46,35 Q46,42 41,42 Q36,42 36,35 Q36,42 31,42 Q26,42 26,35 Z"/>
+    <path android:fillColor="#FFE4AB" android:pathData="M37,21 L26,35 Q26,42 31,42 Q36,42 36,35 L45,21 Z M52,21 L46,35 Q46,42 51,42 Q56,42 56,35 L60,21 Z M67,21 L66,35 Q66,42 71,42 Q76,42 76,35 L75,21 Z M82,21 L86,35 Q86,42 91,42 Q96,42 96,35 L90,21 Z M97,21 L106,35 Q106,42 111,42 Q116,42 116,35 L105,21 Z"/>
+    <path android:strokeColor="#FFE4AB" android:strokeWidth="1.6" android:pathData="M26,35 H116"/>
+    <!-- Rice sacks and a potted plant frame the entrance. -->
+    <path android:fillColor="#8E1B2E" android:strokeColor="#FFE4AB" android:strokeWidth="1.5" android:strokeLineJoin="round"
+        android:pathData="M10,78 L8,64 Q14,56 20,64 L18,78 Z M19,78 L17,59 Q25,46 33,59 L31,78 Z M17,59 H33 M8,64 H19 M21,63 H29 M115,65 H131 L128,78 H118 Z M115,69 H131"/>
+    <path android:fillColor="#F3BC72" android:pathData="M123,65 Q111,63 111,51 Q121,53 123,65 M123,65 Q117,50 124,43 Q131,53 123,65 M123,65 Q125,52 137,51 Q135,62 123,65"/>
+</vector>
