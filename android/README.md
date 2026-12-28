@@ -68,7 +68,7 @@ For English instructions, tap **English** on the red cover. Tap **Start sample s
 
 1. In **Home** or **Sales**, tap **New Sale** and select **চা Premium 100g**. Keep one packet. Enter **60** or **৬০** as cash. The screen shows ৳40 left to pay. Increase the cash payment or record that amount as baki.
 2. Tap **Set ৳40 as baki** and choose **Rahim · North**. Review the sale. Try **Cancel sale** or **Try a failed save** to see that neither changes any balance. The language switch also works during checkout.
-3. Confirm once. Home and Sales show ৳100. Baki shows ৳40 for North and ৳0 for South. Stock shows five packets and a low-stock warning. In **More**, tap **Reports** and **Ask Hisab** to compare today’s totals.
+3. Confirm once. Home and Sales show ৳100. Baki shows ৳40 for North and ৳0 for South. Stock shows five packets and a low-stock warning. In **More**, tap **Reports** and **Hisab AI** to compare today’s totals.
 4. In **Sales**, try **Show a sync error**, then retry. The example returns to waiting for connection. This never sends data.
 
 The preview accepts whole packets within the six-packet example, cash and optional baki. Other payment methods, stock shortages, separate ledger entries, custom questions, other dates and PDF export are outside this walkthrough. There is no real financial save or sync.

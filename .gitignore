@@ -66,6 +66,8 @@ private/
 sealed/
 restricted/
 research/**/raw/
+research/**/heldout/
+research/**/reserved/
 research/**/consent/
 research/**/participants/
 research/**/identity-links/
@@ -77,3 +79,26 @@ research/**/consent-*.pdf
 research/**/consent-*.csv
 research/**/identity-links.*
 research/**/participants.*
+
+# Keep working copies of the ethics registers and forms out of Git.
+research/ethics/**/*.csv
+research/ethics/**/*.pdf
+research/ethics/**/*.xlsx
+research/ethics/**/*.docx
+research/ethics/**/Participation*.md
+research/ethics/**/Publication*.md
+!research/ethics/Participation.bn.md
+!research/ethics/Participation.en.md
+!research/ethics/Publication.md
+!research/ethics/templates/Identity.csv
+!research/ethics/templates/Decisions.csv
+!research/ethics/templates/Permissions.csv
+!research/ethics/templates/Retention.csv
+
+# Publish only the blank study sheets. Store completed copies outside the repository.
+research/usability/**/*.csv
+research/usability/**/*.xlsx
+research/usability/**/*.pdf
+!research/usability/templates/Observation_Sheet.csv
+!research/usability/templates/Questionnaire_Responses.csv
+!research/usability/templates/Session_Sheet.csv

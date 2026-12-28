@@ -4,6 +4,9 @@
       "src/**",
       "test/**",
       "tests/**",
+      "integration/**",
+      "tools/**",
+      "tsconfig.json",
       "*.ts",
       "biome.json",
       "package.json"

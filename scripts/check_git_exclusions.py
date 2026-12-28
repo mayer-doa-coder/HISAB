@@ -1,4 +1,4 @@
-"""Test Git path rules with fictional names only. Never open private files."""
+"""Test Git path rules and check that public CSV templates still have only headers."""
 
 import subprocess
 from pathlib import Path
@@ -19,6 +19,7 @@ EXCLUDED = {
     "android/app/build/outputs/apk/debug/app-debug.apk",
     "server/node_modules/example/index.js",
     "server/pgdata/base/test",
+    "server/local-data/pg/package.json",
     "server/exports/transactions.csv",
     "shop.db-wal",
     "shop.sqlite3",
@@ -29,19 +30,47 @@ EXCLUDED = {
     "research/data/raw/session.json",
     "research/participants/example.csv",
     "research/data/sealed/questions.jsonl",
+    "research/language/heldout/v1/items.jsonl",
+    "research/forecasting/synthetic/v1/reserved/targets.csv",
+    "research/suggestions/public/v1/reserved/baskets.csv",
     "research/restricted/example.csv",
+    "research/ethics/Identity.csv",
+    "research/ethics/Publication-signed.pdf",
+    "research/ethics/templates/Decisions - Copy.csv",
+    "research/ethics/working/Permissions.csv",
+    "research/usability/Session_Sheet.csv",
+    "research/usability/templates/Observation_Sheet - Copy.csv",
+    "research/usability/working/answers.xlsx",
+    "research/usability/export.pdf",
+}
+TEMPLATES = {
+    "research/ethics/templates/Decisions.csv",
+    "research/ethics/templates/Identity.csv",
+    "research/ethics/templates/Permissions.csv",
+    "research/ethics/templates/Retention.csv",
+    "research/usability/templates/Observation_Sheet.csv",
+    "research/usability/templates/Questionnaire_Responses.csv",
+    "research/usability/templates/Session_Sheet.csv",
 }
 PUBLIC = {
+    *TEMPLATES,
     "server/.env.example",
     "server/package-lock.json",
-    "server/src/index.ts",
+    "server/src/main.ts",
+    "server/migrations/001_create_hisab.sql",
+    ".github/workflows/server.yml",
     "android/gradle.lockfile",
     "android/domain/src/main/kotlin/example.kt",
     "android/app/gradle.lockfile",
     "android/gradle/wrapper/gradle-wrapper.jar",
     "research/data/synthetic/example.csv",
+    "research/language/v1.sha256",
+    "research/language/dev/v1/generator.py",
     "research/public/dataset-card.md",
     "research/templates/consent-en.md",
+    "research/ethics/Participation.bn.md",
+    "research/ethics/Participation.en.md",
+    "research/ethics/Publication.md",
     "HISAB_Complete_Project_Research.md",
 }
 
@@ -67,7 +96,12 @@ def main() -> None:
     )
     if tracked:
         raise SystemExit("Already tracked files match project exclusions. Review privately.")
-    print(f"PASS {len(EXCLUDED)} excluded paths, {len(PUBLIC)} public paths, no tracked exclusions")
+    for template in sorted(TEMPLATES):
+        with (ROOT / template).open("rb") as sheet:
+            if not sheet.readline().strip() or sheet.read(1):
+                raise SystemExit(f"Expected only a blank template header in {template}")
+    print(f"PASS {len(EXCLUDED)} excluded paths, {len(PUBLIC)} public paths, "
+          f"{len(TEMPLATES)} header-only templates, no tracked exclusions")
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@
     <string name="stock_empty">No products added yet.</string>
     <string name="more_reports">Reports</string>
     <string name="more_cashbook">Cashbook</string>
-    <string name="more_ask">Ask Hisab</string>
+    <string name="more_ask">Hisab AI</string>
     <string name="more_settings">Settings</string>
     <string name="not_ready">Not ready yet</string>
     <string name="not_ready_message">This isn’t ready yet. No records were changed.</string>

@@ -8,7 +8,19 @@ Use the repository root. Run the checks relevant to the change. The examples bel
 python scripts/check_git_exclusions.py
 ```
 
-This exercises Git ignore rules with fictional path names and checks for already tracked files matching project exclusions. It never prints the names of tracked matches. Keep credentials, signing keys, real sales, consent records, identity links, restricted sources and sealed questions outside the repository. Ignore rules only match paths. They cannot detect sensitive content in other files or prevent a forced add. Review changes before staging.
+This tests ignore rules with fictional paths, checks for tracked exclusions and confirms that the seven public CSV templates have a single header line. It prints no record values. Keep credentials, signing keys, real sales, consent records, identity links, restricted sources and sealed questions outside the repository. The check cannot detect sensitive content in other files or prevent a forced add. Review changes before staging.
+
+### Optional 01.05 rehearsal
+
+With Python 3 and the `cryptography` package (tested on Python 3.14.2 with cryptography 49.0.0), run `python scripts/rehearse_research_privacy.py`. It checks the blank forms and exercises fictional decisions, withdrawal, encrypted copies and simulated deadlines in disposable storage outside the checkout. It takes no participant files or target directory. See [evidence and limits](../docs/evidence/01.05.md).
+
+### 01.06 dataset rehearsal
+
+Run `python scripts/rehearse_dataset_access.py` with the same Python and `cryptography` setup as 01.05. It creates encrypted fictional files under a temporary directory outside the checkout and exercises reviewer access, digest verification, sales reservations and hidden basket targets. It accepts no dataset path. [Results and limits](../docs/evidence/01.06.md)
+
+### 01.07 verification coverage
+
+Run `python scripts/check_verification_map.py` after editing the [verification map](../docs/Verification_Map.md), [scenario register](../docs/Verification_Scenarios.md) or their sources. Python 3.9 or later needs no additional packages. The check compares IDs, titles, line references, links, feature coverage and totals. Review any changed requirements by hand before updating the expected counts. It runs no Android, server or research tests.
 
 ## Android
 
@@ -51,12 +63,16 @@ Both suites read [the same synthetic examples](../research/fixtures/low-stock.cs
 
 ## Server
 
+The [server workflow](../.github/workflows/server.yml) runs the following checks on a fresh checkout. Prepare the local PostgreSQL tools as described in the [server guide](../server/README.md#start-locally).
+
 ```powershell
-npm.cmd --prefix server ci --ignore-scripts
+npm.cmd --prefix server ci --ignore-scripts --no-audit --no-fund
 npm.cmd --prefix server run check
+npm.cmd --prefix server test
+npm.cmd --prefix server run test:postgres
 ```
 
-Use the [server guide](../server/README.md) for formatting and lint commands. Repeat the locked install when the manifest or lock changes.
+Repeat the locked install when the manifest or lock changes. The check runs Biome and strict TypeScript. The first test command needs no database. The second starts a disposable local cluster and needs ports 3100 and 3101 free. No hosted credentials are needed.
 
 ## Dependency changes
 

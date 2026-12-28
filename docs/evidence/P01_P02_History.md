@@ -72,3 +72,9 @@ Records from 20–25 December 2026. For the current status and next task, see th
 - Both assistants have `ui-ux-pro-max`, `frontend-design` and `dataviz`. Claude loads `frontend-design` as a standalone skill because its marketplace entry fails to resolve. Use these skills within the approved Compose design and checks in §§10.1 and 18.1.
 - Codex uses `/review` and the project skills `$security-review` and `$simplify`. Claude Code uses the project command `/code-review` and its built-in `/security-review` and `/simplify`. Review commands will be useful once there are code changes.
 - Android Debug Bridge (ADB) runs. The Samsung A15 has the earlier debug app and the earlier preview (`9cccb9e5`) installed. The `hisab_test` emulator stayed offline in two read-only boot attempts. Use [hisab_api26](../../android/README.md#test-navigation-on-android-80).
+
+## Preparation for the first source commit
+
+Prepared the first source commit by removing four verified copies from Android IDE output, adding a rule to ignore that output and consolidating one identical screenshot. The SoftwareX plan is under `research/`. Task evidence is under `docs/evidence/`, with original and revised 02.11 screenshots grouped separately. The roadmap, specification, and shared assistant instructions are at the repository root. [Repository map](../../README.md)
+
+A temporary export of the proposed commit passed the Android build and checks, APK identity and preview isolation, translation regression tests, all 13 TypeScript domain tests, Git exclusions and local documentation link checks. The specification matched the original file byte for byte.

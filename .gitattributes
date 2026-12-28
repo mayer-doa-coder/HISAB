@@ -7,6 +7,7 @@
 *.kts text eol=lf
 *.lockfile text eol=lf
 *.ts text eol=lf
+/server/migrations/*.sql text eol=lf
 *.json text eol=lf
 *.ttf binary
 /android/app/src/main/assets/licenses/*-OFL.txt -text

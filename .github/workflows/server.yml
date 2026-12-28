@@ -1,0 +1,62 @@
+name: Server checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - 'research/fixtures/low-stock.csv'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.github/workflows/server.yml'
+  pull_request:
+    paths:
+      - 'server/**'
+      - 'research/fixtures/low-stock.csv'
+      - '.editorconfig'
+      - '.gitattributes'
+      - '.github/workflows/server.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Check formatting, lint and TypeScript
+        run: npm run check
+
+      - name: Test configuration and domain rules
+        run: npm test
+
+      - name: Test migrations, database isolation and HTTP startup
+        run: |
+          # Use the runner binaries only. The suite creates its own disposable cluster.
+          export HISAB_PG_BIN=/usr/lib/postgresql/16/bin
+          "$HISAB_PG_BIN/initdb" --version
+          "$HISAB_PG_BIN/pg_ctl" --version
+          "$HISAB_PG_BIN/postgres" --version
+          npm run test:postgres

@@ -32,7 +32,7 @@
     <string name="stock_empty">এখনও কোনো পণ্য যোগ করা হয়নি।</string>
     <string name="more_reports">রিপোর্ট</string>
     <string name="more_cashbook">ক্যাশবুক</string>
-    <string name="more_ask">হিসাবকে জিজ্ঞাসা</string>
+    <string name="more_ask">হিসাব এআই</string>
     <string name="more_settings">সেটিংস</string>
     <string name="not_ready">এখনও চালু হয়নি</string>
     <string name="not_ready_message">এই কাজটি এখনও চালু হয়নি। কোনো হিসাব বদলায়নি।</string>
