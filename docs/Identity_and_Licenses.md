@@ -51,7 +51,8 @@ The [Android build guide](../android/README.md) records the tool and library ver
 | [Compose UI tooling preview 1.9.5](../android/app/gradle.lockfile) | Apache 2.0 at project level | Preview annotations for 02.09. Include in the preview AndroidX notices. |
 | [Interface icons](../android/app/src/main/res/drawable) | MIT | Drawn for HISAB in 02.05. No third-party notice needed. |
 | [TypeScript](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt) | Apache 2.0 | Record compiler version and any redistributed runtime helpers. |
-| Fastify 5.12.10 and pg 8.23.1 [runtime dependencies](../server/package-lock.json) | MIT | Keep notices. Across 61 runtime package entries the lock records 53 MIT, 4 BSD-3-Clause and 4 ISC. Review distributed copies again at release. |
+| Fastify 5.12.10 and pg 8.23.1 [runtime dependencies](../server/package-lock.json) | MIT | Keep notices. Across 63 runtime package entries the lock records 53 MIT, 4 BSD-3-Clause, 5 ISC and 1 Apache-2.0. Review distributed copies again at release. |
+| [@js-temporal/polyfill 0.5.1 and JSBI 4.3.2](../server/package-lock.json) | ISC and Apache-2.0 respectively | Server business dates in 03.01. Include the package licenses and applicable notices with distributed copies. |
 | [PostgreSQL](https://www.postgresql.org/about/licence/) | PostgreSQL License | Keep distribution notices. The optional Windows development binaries stay outside the tracked project and APK. |
 | TypeScript 6.0.3 and Node and pg type declarations [development dependencies](../server/package-lock.json) | Apache-2.0 for TypeScript, MIT for the declarations | Verify redistribution notices if shipping these tools. |
 | [Android SDK](https://developer.android.com/studio/terms) and [Gradle](https://github.com/gradle/gradle) | Android SDK License Agreement and Apache 2.0, respectively | Record actual build tools and versions. Android Keystore is a platform API. |

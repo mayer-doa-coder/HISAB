@@ -11,10 +11,10 @@ Status describes the **whole case** at the [recorded review](Verification_Map.md
 | Source | §18.1 case | Features | Decisions | Tasks | Status | Evidence to check |
 |---|---|---|---|---|---|---|
 | [L1948](../HISAB_Complete_Project_Research.md#L1948) | P02 interactive preview (02.09–02.11) | F01, F02, F03, F04, F05, F06, F07, F08, F12, F13, F14, F16, F22, F23 | D-A1, D-H1, D-M3, D-M4 | 02.01, 02.02, 02.05, 02.06, 02.07, 02.08, 02.09, 02.10, 02.11, 16.01 | Pending | Preview PV01–PV13 exercised locally. Inspect signed APK for sample code and data at 16.01. |
-| [L1949](../HISAB_Complete_Project_Research.md#L1949) | F01–F05 | F01, F02, F03, F04, F05, F06, F07 | D-D1.1, D-E1.2, D-G2 | 03.01, 03.03, 05.01, 05.02, 05.05, 05.06, 06.01, 07.01, 07.02, 08.10 | Future | Compare Android, Room and server fixtures through offline sale, repayment and reversal. |
-| [L1950](../HISAB_Complete_Project_Research.md#L1950) | Large entries (D-D1.2–3) | F01, F02, F03, F05, F06, F17 | D-D1.2, D-D1.3 | 03.01, 04.01, 08.05 | Future | Check both independent thresholds, persistence, cancel, overflow and retry. |
-| [L1951](../HISAB_Complete_Project_Research.md#L1951) | F01 and F03 conversions | F01, F02, F03, F06, F07, F15, F18 | D-E1.3, D-G3 | 05.01, 07.01, 08.01, 09.02 | Future | Reconcile standard and product conversions with base stock. |
-| [L1952](../HISAB_Complete_Project_Research.md#L1952) | F01 quantity precision | F01 | D-E1.2 | 05.01, 08.01 | Future | Accept permitted precision and reject extra digits across units. |
+| [L1949](../HISAB_Complete_Project_Research.md#L1949) | F01–F05 | F01, F02, F03, F04, F05, F06, F07 | D-D1.1, D-E1.2, D-G2 | 03.01, 03.03, 05.01, 05.02, 05.05, 05.06, 06.01, 07.01, 07.02, 08.10 | Pending | Compare Android, Room and server fixtures through offline sale, repayment and reversal. |
+| [L1950](../HISAB_Complete_Project_Research.md#L1950) | Large entries (D-D1.2–3) | F01, F02, F03, F05, F06, F17 | D-D1.2, D-D1.3 | 03.01, 04.01, 08.05 | Pending | Check both independent thresholds, persistence, cancel, overflow and retry. |
+| [L1951](../HISAB_Complete_Project_Research.md#L1951) | F01 and F03 conversions | F01, F02, F03, F06, F07, F15, F18 | D-E1.3, D-G3 | 03.01, 05.01, 07.01, 08.01, 09.02 | Pending | Reconcile standard and product conversions with base stock. |
+| [L1952](../HISAB_Complete_Project_Research.md#L1952) | F01 quantity precision | F01 | D-E1.2 | 03.01, 05.01, 08.01 | Pending | Accept permitted precision and reject extra digits across units. |
 | [L1953](../HISAB_Complete_Project_Research.md#L1953) | F01 selling-price history (D-G7) | F01, F07, F12, F15 | D-G7, D-F4 | 05.03, 05.05, 10.06 | Future | Preserve dated, attributed price history across edits and sync. |
 | [L1954](../HISAB_Complete_Project_Research.md#L1954) | F01 product units | F01, F02, F03, F06, F07, F08, F12, F15, F16 | D-E1.1, D-G1 | 05.01, 05.02, 05.03, 05.04, 05.05, 09.02, 09.04 | Future | Verify predefined and reusable shop-specific units and product lookup. |
 | [L1955](../HISAB_Complete_Project_Research.md#L1955) | F02 and F03 return condition | F02, F03, F18 | D-E4.1, D-E4.2, D-E2.3 | 07.01, 08.08 | Future | Separate resellable stock from damaged returns and charge the loss once. |
@@ -23,7 +23,7 @@ Status describes the **whole case** at the [recorded review](Verification_Map.md
 | [L1958](../HISAB_Complete_Project_Research.md#L1958) | F02 customer returns | F02, F03, F05, F17, F22 | D-E4.1, D-E4.2, D-E4.3 | 08.08, 08.09 | Future | Preserve original sale, reject excessive returns and reconcile repeated returns. |
 | [L1959](../HISAB_Complete_Project_Research.md#L1959) | F02 free items | F02, F03, F05, F06, F07, F15, F17, F18 | D-D2.1, D-G3 | 08.05, 08.10, 09.02, 09.05 | Future | Verify reasons, confirmation and inventory for mixed and fully free sales. |
 | [L1960](../HISAB_Complete_Project_Research.md#L1960) | F02 cash received and change | F02, F15, F17 | D-D11 | 08.05, 09.02 | Future | Check blank, exact, excess and insufficient tender and net cash. |
-| [L1961](../HISAB_Complete_Project_Research.md#L1961) | F02 line rounding | F02, F05, F06, F15, F22, F23 | D-D1.1, D-D3 | 03.01, 08.01, 08.06, 09.02 | Future | Match signed half-poisha boundaries across runtimes and reversals. |
+| [L1961](../HISAB_Complete_Project_Research.md#L1961) | F02 line rounding | F02, F05, F06, F15, F22, F23 | D-D1.1, D-D3 | 03.01, 08.01, 08.06, 09.02 | Pending | Match signed half-poisha boundaries across runtimes and reversals. |
 
 ## Stock and ledger
 
@@ -39,8 +39,8 @@ Status describes the **whole case** at the [recorded review](Verification_Map.md
 | [L1969](../HISAB_Complete_Project_Research.md#L1969) | F05 opening debt due date | F05, F20 | D-D4.2, D-D6.1, D-D6.2, D-D10.1, D-D10.2, D-D10.3 | 06.03, 09.07 | Future | Verify optional due date and undated debt behavior. |
 | [L1970](../HISAB_Complete_Project_Research.md#L1970) | F04 customer selection (D-G2) | F04, F05, F06, F07, F12, F15 | D-G2, D-G1 | 05.06, 05.07, 08.06, 09.02 | Future | Resolve same-name customers by explicit selection and independent history. |
 | [L1971](../HISAB_Complete_Project_Research.md#L1971) | F05 duplicate openings | F05, F07 | D-D4.3, D-F5 | 06.03, 06.08 | Future | Keep one active opening per shop and customer after conflicts. |
-| [L1972](../HISAB_Complete_Project_Research.md#L1972) | F13, F16, F17 and F21 business dates (D-G5) | F05, F08, F09, F13, F15, F16, F17, F21 | D-G5 | 03.01, 09.03, 12.02 | Future | Reconcile business-day cutoff, period membership and calendar exceptions. |
-| [L1973](../HISAB_Complete_Project_Research.md#L1973) | F05 overdue cutoff | F05, F06, F08 | D-D6.2 | 06.01, 11.09 | Future | Apply next-day overdue rules only to unpaid amounts. |
+| [L1972](../HISAB_Complete_Project_Research.md#L1972) | F13, F16, F17 and F21 business dates (D-G5) | F05, F08, F09, F13, F15, F16, F17, F21 | D-G5 | 03.01, 09.03, 12.02 | Pending | Reconcile business-day cutoff, period membership and calendar exceptions. |
+| [L1973](../HISAB_Complete_Project_Research.md#L1973) | F05 overdue cutoff | F05, F06, F08 | D-D6.2 | 03.01, 06.01, 11.09 | Pending | Apply next-day overdue rules only to unpaid amounts. |
 | [L1974](../HISAB_Complete_Project_Research.md#L1974) | F05 partial repayment allocation | F05 | D-D6.1 | 06.01, 06.02, 06.06 | Future | Preserve earliest-due or manually selected allocations. |
 | [L1975](../HISAB_Complete_Project_Research.md#L1975) | F02, F05 and F17 credit sale reversal | F02, F03, F05, F07, F17, F18, F22, F23 | D-D7, D-D6.1 | 08.08, 08.09 | Future | Reconcile refund versus advance, stock, cost and unrelated debts once. |
 | [L1976](../HISAB_Complete_Project_Research.md#L1976) | F05 excess repayment | F05, F15, F17 | D-D5 | 06.01, 06.06, 09.02 | Future | Confirm excess separately, split debt and advance and issue one receipt. |

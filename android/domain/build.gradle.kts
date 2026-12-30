@@ -31,5 +31,7 @@ dependencies {
 }
 
 tasks.processTestResources {
-    from(rootProject.file("../research/fixtures/low-stock.csv"))
+    from(rootProject.file("../research/fixtures")) {
+        include("low-stock.csv", "arithmetic.csv", "business-days.csv")
+    }
 }

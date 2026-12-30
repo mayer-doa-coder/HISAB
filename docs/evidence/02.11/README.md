@@ -4,7 +4,7 @@
 
 ## What to try on the A15
 
-Use **হিসাব প্রিভিউ / HISAB Preview**. This is a fictional shop. No phone number, account or shop information is needed. Setup, sales, stock, debt, the daily report, a single Ask reply and sync are simulated. Force-stopping ends the sample session. Language persists.
+Use **হিসাব প্রিভিউ / HISAB Preview**. This is a fictional shop. No phone number, account or shop information is needed. Setup, sales, stock, debt, the daily report, a single Hisab AI reply and sync are simulated. Force-stopping ends the sample session. Language persists.
 
 1. **Setup** — Find the sample notice, choose English, start sample setup and retry the intentional interruption. [Home](khata/home-en.png) should show zero sales, baki and low-stock products.
 2. **Start a sale** — Choose New Sale and select চা Premium 100g. Keep one packet. Enter 60 as cash and dismiss the keyboard. Check that the screen shows ৳40 left to pay.
@@ -50,7 +50,7 @@ In step 4 the owner found language switching, the receipt and the distinction be
 
 In step 5 the owner reported that all five destinations were easy to check and the amounts matched, including the report and Ask example. In step 6 the owner confirmed that resetting cleared the sale, baki and alert, restored six packets and kept Bangla selected. No further issues were reported.
 
-Review 1 is complete on the earlier A15 build. The revised APK was tested on the emulator. The A15 was disconnected during the revisions, so the changes have not been installed or evaluated by the owner on that phone.
+Review 1 is complete on the earlier A15 build. The A15 was disconnected during the 25 December revisions. See the [later phone check](#galaxy-a15-recheck-on-29-december).
 
 ## Revised preview on 25 December
 
@@ -66,3 +66,31 @@ The [checkout](../../../android/app/src/preview/java/io/github/mayerdoacoder/his
 On the same offline API 26 emulator, all 13 device tests passed after the visual and payment changes. After adding the explicit customer explanation, the five focused tests above passed again. The English-start setup and checkout cases also passed at 100% and 200% text. The tests checked the explanation in both languages, its removal on success, the one-poisha shortfall and excess cases, and access to the last setup instruction by scrolling above the retry button.
 
 The final preview SHA-256 was `7c02a2ef9bd10ebb370abb28d35ed2c844615262af3daa622beb6c4d412adb42`. Ktlint, 90 localized entries and APK identity and isolation checks passed. Preview lint before the final explanation change reported zero errors and five existing warnings. Debug and unsigned release were rebuilt after the shared visual changes. The final edits affected only preview and test sources.
+
+## Galaxy A15 recheck on 29 December
+
+29 December 2026 · PV11 and PV13 follow-up · `main` at `dfe892c` · Samsung Galaxy A15 SM-A155M · Android 16 · 1080 × 2340 · 450 dpi · 100% text.
+
+Updated `io.github.mayerdoacoder.hisab.preview` and its instrumentation APK over USB. The installed preview matched the local APK SHA-256 `fa3e7d4f1d930bbe72d1d72a3366a351b649256f2d9cb2ccd91f323826d832f3`. The update kept Bangla selected. These screenshots show only the app and use fictional records.
+
+| Screen | Bangla | English |
+|---|---|---|
+| Home before a sale | [খাতা](a15/home-bn.png) | [Khata](a15/home-en.png) |
+| Cash entered | [আরও ৳৪০ দিতে হবে](a15/payment-bn.png) | [৳40 left to pay](a15/payment-en.png) |
+| Review before confirmation | [ক্রেতা ও বাকি](a15/review-bn.png) | [Customer and baki](a15/review-en.png) |
+| More after confirmation | [রিপোর্ট ও হিসাব এআই](a15/insights-bn.png) | [Reports and Hisab AI](a15/insights-en.png) |
+
+**Device review** — The stitched red sales card and shop illustration leave the total and New Sale button easy to find. The sample notice remained visible. No clipped amounts or overlapping controls were observed on these screens. The revised wording addresses the earlier confusion in two steps.
+
+1. For one ৳100 packet of চা Premium 100g with ৳60 paid, the app explains that ৳40 remains unpaid and the customer can pay it later. The action names the amount in both languages, “৳৪০ বাকিতে রাখুন” and “Set ৳40 as baki”. Review stayed disabled until the split and customer were complete.
+2. Review names Rahim · North and says that confirming will add ৳40 to his baki. Switching languages retained the customer and split. Editable numbers kept the digits entered, while displayed totals followed the selected language.
+
+Confirming once produced a sample receipt waiting for a connection. Sales contained one pending sale. North owed ৳40 and South owed ৳0. Stock showed five packets and Home showed one low-stock product. Reports and the scripted Hisab AI reply agreed on ৳100. Reset restored six packets, zero sales, zero baki and zero alerts. The phone was returned to Bangla Home.
+
+**Automated results** — All four `SampleCheckoutTest` cases and `SetupNavigationTest#switchingLanguagesPreservesRetryShopTabAndTotals` passed starting in Bangla (5/5). The language-switching sale and setup cases also passed starting in English (2/2 repeats). The checks included invalid inputs, one-poisha differences, cancellation, failed saves, double confirmation, the 48 dp confirmation height and repeated reset.
+
+**29 December accessibility check** — The Android accessibility tree exposed the cash, baki and total labels with their amounts, the customer explanation and the confirmation action. TalkBack was off during this check.
+
+## Owner approval on 31 December 2026
+
+The owner approved the current khata design and payment wording for this preview. Both may change later. The [live TalkBack follow-up](../02.10/TalkBack.md#revised-preview-on-31-december-2026) passed with Google Bangla speech on the same A15 build. The owner heard the Bangla payment labels and ৳৪০ clearly. This closes review 1 and P02. Repeat affected checks if the design or wording changes.

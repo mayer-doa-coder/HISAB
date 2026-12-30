@@ -1,6 +1,6 @@
 # HISAB first preview scenarios
 
-**01.07 · Preview portion only · 25 December 2026 · PV01–PV10 and PV12 passed locally. [PV11](evidence/02.10/TalkBack.md) passed with the tested Google Bangla voice. The original speech setting skipped Bangla labels. [PV13](evidence/02.11/README.md) passed offline. The owner completed review 1 on the A15. See the [revisions](evidence/02.11/README.md#revised-preview-on-25-december) tested on the emulator.**
+**01.07 · Preview portion only · 31 December 2026 · PV01–PV10 and PV12 passed locally. [PV11](evidence/02.10/TalkBack.md#revised-preview-on-31-december-2026) passed on the revised A15 build with Google Bangla speech. The original speech setting skipped Bangla labels. [PV13](evidence/02.11/README.md#owner-approval-on-31-december-2026) passed offline. The owner approved the current design and payment wording.**
 
 For PV02, see the [device results](evidence/P01_P02_History.md#L37) and [repeatable checks](../android/README.md#verify-pv02-on-a-selected-device). The product and amounts are synthetic typography samples. The interactive sale uses the same product label.
 

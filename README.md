@@ -17,8 +17,10 @@ HISAB is an Android research project for shops that need to record sales, stock 
 |---|---|
 | [android/app](android/app/) | Android screens, localized resources, fictional preview and device tests |
 | [android/domain](android/domain/) | Kotlin business rules and unit tests |
-| [server](server/README.md) | Local Fastify service, PostgreSQL migrations, TypeScript rules and tests |
-| [research](research/README.md) | Study plans, ethics drafts, blank templates and synthetic fixtures |
+| [server](server/README.md) | Local Fastify service, TypeScript rules and backend tests |
+| [server/migrations](server/migrations/) | Numbered PostgreSQL migrations |
+| [research](research/README.md) | Study plans, ethics drafts and blank templates |
+| [research/fixtures](research/README.md#shared-development-fixtures) | Synthetic inputs for Kotlin and TypeScript tests |
 | [docs](docs/README.md) | Handoff, architecture, device plan, verification map and licenses |
 | [docs/evidence](docs/evidence/README.md) | Verification history, walkthrough results and screenshots |
 | [scripts](scripts/README.md) | Local verification commands |

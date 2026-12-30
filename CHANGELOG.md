@@ -13,11 +13,15 @@
 
 ### Server
 
+- Added PostgreSQL storage for shop-local business-day start times and cutoff history. The default start is midnight.
+- Added TypeScript rules for exact money and quantity calculations, product precision, rounding and shop calendars. Kotlin and TypeScript use the same test fixtures.
 - Added a local Fastify service with isolated PostgreSQL profiles, versioned SQL migrations and reserved feature routes.
 - Added a GitHub Actions workflow for server checks. It covers the locked install, formatting, lint, type checks, domain rules, database isolation, migration recovery and HTTP startup.
 
 ### Android
 
+- Connected the fictional checkout to Kotlin rules for parsing poisha and calculating sale totals.
+- Completed the revised Galaxy A15 walkthrough and verified TalkBack payment labels with Google Bangla speech.
 - Illustrated the khata cover on setup and Home. The preview now explains how much remains to pay and whose baki will increase on confirmation in both languages.
 - Added sample checkout in Bangla and English. Confirm a cash and baki sale to update the dashboard, sales history, customer balances, stock, today's report and the Hisab AI example. Cancel, try a failed save or reset the shop to explore the flow.
 - Moved the fictional shop into **HISAB Preview** with a separate app ID, bilingual sample labels and a reset button. Debug and release stop at setup.

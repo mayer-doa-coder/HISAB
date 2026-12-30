@@ -1,5 +1,8 @@
 package io.github.mayerdoacoder.hisab.preview
 
+import io.github.mayerdoacoder.hisab.domain.linePoisha
+import io.github.mayerdoacoder.hisab.domain.parsePoisha
+import io.github.mayerdoacoder.hisab.domain.sumPoisha
 import java.io.Serializable
 
 internal const val SAMPLE_PRODUCT = "চা Premium 100g"
@@ -23,16 +26,18 @@ internal data class SampleSale(
     val baki: Long,
     val customer: Customer?,
 ) : Serializable {
-    val total get() = PRICE_POISHA * packets
+    val total get() = packetTotal(packets)
 }
+
+private fun packetTotal(packets: Int) = linePoisha(PRICE_POISHA, packets * 1000L)
 
 // At most six packets can be sold in this walkthrough. Bound pasted input before arithmetic.
 private val amount = Regex("[0-9০-৯]{1,9}(\\.[0-9০-৯]{1,2})?")
 private val whole = Regex("[0-9০-৯]{1,9}")
 
-private fun parsePoisha(raw: String): Long? {
+private fun allocation(raw: String): Long? {
     if (!amount.matches(raw)) return null
-    return raw.substringBefore('.').toLong() * 100 + raw.substringAfter('.', "").padEnd(2, '0').toLong()
+    return parsePoisha(raw, allowZero = true)
 }
 
 internal data class Draft(
@@ -42,9 +47,9 @@ internal data class Draft(
     val customer: Customer? = null,
 ) : Serializable {
     val packets get() = quantity.takeIf(whole::matches)?.toInt()?.takeIf { it > 0 }
-    val total get() = packets?.times(PRICE_POISHA)
-    val cash get() = parsePoisha(cashText)
-    val baki get() = if (bakiText == null) 0L else parsePoisha(bakiText)
+    val total get() = packets?.let(::packetTotal)
+    val cash get() = allocation(cashText)
+    val baki get() = if (bakiText == null) 0L else allocation(bakiText)
     val difference: Long? get() {
         return total?.minus(cash ?: return null)?.minus(baki ?: return null)
     }
@@ -66,7 +71,7 @@ internal data class SampleDay(
     val syncError: Boolean = false,
 ) : Serializable {
     val remaining get() = START_PACKETS - sales.sumOf { it.packets }
-    val total get() = sales.sumOf { it.total }
+    val total get() = sumPoisha(sales.map { it.total })
     val cash get() = sales.sumOf { it.cash }
     val baki get() = sales.sumOf { it.baki }
 

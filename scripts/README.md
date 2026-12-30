@@ -59,7 +59,7 @@ Run these from the repository root with JDK 21 and Node 24. After Gradle has dow
 npm.cmd --prefix server test
 ```
 
-Both suites read [the same synthetic examples](../research/fixtures/low-stock.csv). Check the Kotlin report at `android/domain/build/reports/tests/test/index.html` and the Node test summary in the terminal. No phone, running service or database is needed. See [application boundaries](../docs/Architecture.md) for the scope of these tests.
+Both suites read [the same synthetic examples](../research/fixtures/). Check the Kotlin report at `android/domain/build/reports/tests/test/index.html` and the Node test summary in the terminal. No phone, running service or database is needed. See [application boundaries](../docs/Architecture.md) for the scope of these tests.
 
 ## Server
 

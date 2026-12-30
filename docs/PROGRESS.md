@@ -1,23 +1,30 @@
 # HISAB handoff
 
-**Last update** 29 December 2026 · **Next verification** 02.08 hosted checks · **Latest demonstration** Owner review 1 on the Galaxy A15
+**Last update** 31 December 2026 · **P03 in progress** · **Next task** 03.02 · **Latest demonstration** Sample checkout using the shared Kotlin rules on Android 8.0
 
 ## Current status
 
-All 144 planning decisions are recorded. Sixteen of 139 roadmap tasks are complete. The Android preview works offline with fictional data in Bangla and English. The preview simulates setup, sales, baki, stock, reports, Hisab AI and sync. Debug and release stop at the setup screen.
+All 144 planning decisions are recorded. Eighteen of 139 roadmap tasks are complete. The Android preview works offline with fictional data in Bangla and English. The preview simulates setup, sales, baki, stock, reports, Hisab AI and sync. Debug and release stop at the setup screen.
 
 | Stage | Complete | Open |
 |---|---|---|
 | P01 | 01.01–01.04, 01.06–01.07 | 01.05 intentionally deferred pending university review and operational checks |
-| P02 | 02.01–02.07 and 02.09–02.11 | 02.08 automation implemented locally. Verify both workflows on the intended GitHub revision. Revised A15 feedback and TalkBack follow-up remain open. |
+| P02 | 02.01–02.11 | None. [Owner review 1 closed](evidence/02.11/README.md#owner-approval-on-31-december-2026) on 31 December. |
+| P03 | 03.01 | Continue with 03.02. |
 
-**Next action** — After publication of the intended revision, verify both [workflows](../.github/workflows/README.md) against that commit and record the run links in [02.08 evidence](evidence/02.08.md). Keep P02 open for those results and the revised phone follow-up below. Keep 01.05 intentionally deferred and recruitment closed.
+**Next action** — Start [03.02](../HISAB_Build_Roadmap.md#p03--data-contracts-and-access). Define record, operation and line IDs, shop and actor references, revisions and links. Use shared examples to distinguish a retry, a conflicting edit and a separate operation with identical totals. Keep 01.05 deferred and recruitment closed.
+
+## Money, quantities and shop dates (03.01)
+
+Kotlin and TypeScript passed [84 shared examples](evidence/03.01.md) for exact conversions, precision, rounding, overflow, warnings and business dates. PostgreSQL migration 003 stores each shop’s local start and subsequent changes. Android uses the same rules in memory. Connect the settings to enrolled shops in 03.04 and encrypted Room in 03.08–03.09. Confirmation and offline atomic writes follow in 04.01.
+
+Local checks passed with 19 Kotlin tests, 102 server tests, eight PostgreSQL integration cases and four Android 8.0 checkout tests. Ktlint, Biome and TypeScript passed. Preview lint reported zero errors and five existing warnings. The original A15 review below covers the P02 APK.
 
 ## Continuous integration (02.08)
 
 Added [Server checks](../.github/workflows/server.yml) on 29 December 2026. A clean local copy passed the locked install, Biome, strict TypeScript and all 16 configuration and domain tests. Seven integration cases passed on both PostgreSQL 16.16 and 18.7. The disposable cluster uses loopback TCP only.
 
-The [Android workflow](../.github/workflows/android.yml) is unchanged. The local clean build, 15 domain tests, APK isolation and PV04 passed. Each variant had five lint warnings and zero errors. The earlier [hosted Android run](https://github.com/mayer-doa-coder/HISAB/actions/runs/51763322592) passed on `f438ff1`. The working changes have no hosted results yet. See [checks and remaining steps](evidence/02.08.md).
+**02.08 completed** — [Android checks](https://github.com/mayer-doa-coder/HISAB/actions/runs/52398759013) and [Server checks](https://github.com/mayer-doa-coder/HISAB/actions/runs/52398759012) passed on `main` at `dfe892c`. GitHub ran the missing-key tests for both languages and the PostgreSQL integration suite. The optional emulator steps were skipped. See [verification details](evidence/02.08.md).
 
 ## Run the server
 
@@ -41,11 +48,13 @@ adb install -r android/app/build/outputs/apk/preview/app-preview.apk
 
 Open **হিসাব প্রিভিউ / HISAB Preview**. Start sample setup and retry the simulated interruption. Follow the [sample sale](../android/README.md#try-the-sample-sale). **More → Reset sample shop** clears the fictional records and keeps the selected language.
 
-- **Owner review** — The owner completed all six steps on the earlier Galaxy A15 build. Feedback led to the illustrated khata design, clearer payment wording and an explicit explanation of who will owe the remaining amount. The revised build passed offline emulator checks in both languages and at 200% text. It awaits installation and owner review on the A15. [Walkthrough and screenshots](evidence/02.11/README.md)
-- **Accessibility** — One-handed comfort and reading order were checked on the earlier A15 build. Google’s Bangla voice read the Bangla labels clearly during the retest. TalkBack on the revised text awaits a phone run. [TalkBack results](evidence/02.10/TalkBack.md)
-- **Verification** — PV01–PV13 have local evidence, with PV11’s voice requirement recorded above. Hosted CI for the working revision, formal research evaluation and signed release checks are pending. [Verification index](evidence/README.md) · [Detailed implementation history](evidence/P01_P02_History.md)
+- **02.11** — The owner approved the current design and payment wording on 31 December. Both may change later. The [revised A15 preview](evidence/02.11/README.md#galaxy-a15-recheck-on-29-december) at `dfe892c` passed five focused tests and two English-start repeats. The bilingual walkthrough confirmed ৳60 cash, ৳40 owed by Rahim · North, ৳100 in Reports and Hisab AI, and reset to Bangla Home.
+- **PV11** — [Live TalkBack](evidence/02.10/TalkBack.md#revised-preview-on-31-december-2026) reached the revised payment, review and Hisab AI labels. The owner confirmed clear Bangla payment speech including ৳৪০ with Google Bangla. The original voice had skipped Bangla. Phone settings were restored and the temporary helper removed.
+- **Verification** — PV01–PV13 have local evidence, with PV11’s voice requirement recorded above. Formal research evaluation and signed release checks are pending. [Verification index](evidence/README.md) · [Detailed implementation history](evidence/P01_P02_History.md)
 
 ## Repository organization
+
+31 December 2026 · Updated the [repository guide](../README.md), [architecture](Architecture.md) and [server guide](../server/README.md) so the 03.01 code, shared fixtures, migration and results are easy to find. The [changelog](../CHANGELOG.md) records 03.01 and the P02 phone review. Local documentation links, Git exclusions and verification coverage passed. The working tree is ready for review and commit before 03.02.
 
 29 December 2026 · Updated the [repository guide](../README.md) and [task index](evidence/README.md), filed the 01.04 review with its evidence and grouped blank [study sheets](../research/usability/templates/) alongside the study protocol. [Git checks](../scripts/README.md#files-and-privacy) now cover working copies and all seven public CSV headers. Keep completed records outside the repository.
 

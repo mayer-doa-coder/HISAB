@@ -8,7 +8,7 @@ One TypeScript and Fastify process uses PostgreSQL. [§4](../HISAB_Complete_Proj
 |---|---|
 | Startup | [Command entry point](src/main.ts), [environment profiles](src/config.ts) and [Fastify service](src/service.ts) |
 | Business logic | [Domain rules](src/domain/) and [feature modules](src/modules/README.md) |
-| Database | [Migration runner](src/database.ts) and [numbered SQL scripts](migrations/) |
+| Database | [Migration runner](src/database.ts), [numbered SQL scripts](migrations/) and [shop calendar adapter](src/modules/shops/calendar.ts) |
 | Local development | [Disposable server](tools/dev.ts) and [temporary PostgreSQL cluster](tools/local-postgres.ts) |
 | Tests | [Unit tests](test/) and [PostgreSQL integration tests](integration/postgres.test.ts) |
 
@@ -62,4 +62,4 @@ The runner records the version, filename, SHA-256 of LF-normalized SQL, database
 
 ## Development tools
 
-Node runs erasable TypeScript directly. `npm.cmd --prefix server run build` type-checks without emitting JavaScript. `check` combines Biome and TypeScript. `test` runs configuration and [domain](src/domain/low-stock.ts) fixtures without a database. `test:postgres` exercises live PostgreSQL and Fastify. Keep [package-lock.json](package-lock.json) with [package.json](package.json). See [02.04 evidence](../docs/evidence/02.04.md) for tested versions and limitations.
+Node runs erasable TypeScript directly. `npm.cmd --prefix server run build` type-checks without emitting JavaScript. `check` combines Biome and TypeScript. `test` runs configuration and [shared domain fixtures](../research/README.md#shared-development-fixtures) without a database. `test:postgres` exercises live PostgreSQL and Fastify. Keep [package-lock.json](package-lock.json) with [package.json](package.json). See [02.04](../docs/evidence/02.04.md) and [03.01](../docs/evidence/03.01.md) for test results.

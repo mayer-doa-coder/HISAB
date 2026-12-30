@@ -6,7 +6,7 @@ on:
     paths:
       - 'android/**'
       - 'scripts/*android*.py'
-      - 'research/fixtures/low-stock.csv'
+      - 'research/fixtures/*.csv'
       - '.editorconfig'
       - '.gitattributes'
       - '.github/workflows/android.yml'
@@ -14,7 +14,7 @@ on:
     paths:
       - 'android/**'
       - 'scripts/*android*.py'
-      - 'research/fixtures/low-stock.csv'
+      - 'research/fixtures/*.csv'
       - '.editorconfig'
       - '.gitattributes'
       - '.github/workflows/android.yml'

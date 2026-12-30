@@ -9,12 +9,11 @@ fun formatTaka(
     poisha: Long,
     banglaDigits: Boolean,
 ): String {
-    require(poisha != Long.MIN_VALUE) { "Amount out of range" }
-    val amount = poisha.absoluteValue
-    val fraction = amount % POISHA_PER_TAKA
+    val taka = (poisha / POISHA_PER_TAKA).absoluteValue
+    val fraction = (poisha % POISHA_PER_TAKA).absoluteValue
     val sign = if (poisha < 0) "-" else ""
     val decimals = if (fraction == 0L) "" else "." + fraction.toString().padStart(2, '0')
-    return "$sign৳${groupLakh(amount / POISHA_PER_TAKA)}$decimals".withDigits(banglaDigits)
+    return "$sign৳${groupLakh(taka)}$decimals".withDigits(banglaDigits)
 }
 
 fun formatCount(

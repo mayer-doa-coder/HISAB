@@ -31,3 +31,9 @@ Use the [current handoff](../PROGRESS.md) for task status and the [P01 and P02 i
 | 02.11 | [Owner walkthrough, feedback and revised design](02.11/README.md) |
 
 Screenshots show the fictional preview. Build artifacts stay in the local Android build directory.
+
+## P03 · Data contracts and access
+
+| Task | Evidence |
+|---|---|
+| 03.01 | [Shared arithmetic, unit conversions and shop calendars](03.01.md) |

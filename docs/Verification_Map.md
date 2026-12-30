@@ -13,14 +13,16 @@ Start with a feature below. Its line numbers lead to the register, where each ro
 | Blocked | A stated dependency prevents the indicated work. Leave the result open. |
 | Future | Planned in a later slice or milestone. No full run claimed. |
 
-**Whole §18.1 cases** — 0 completed, 15 pending, 1 blocked and 171 future after 02.04. The following explains every exception to Future. Individual passes below have narrower scope.
+**Whole §18.1 cases** — 0 completed, 22 pending, 1 blocked and 164 future after 03.01. The following explains every exception to Future. Individual passes below have narrower scope.
 
 | Cases | Status | Evidence and remaining work |
 |---|---|---|
 | L1948 | Pending | PV01–PV13 below. Inspect the actual signed build for excluded code, samples and delivery simulation at 16.01. |
+| L1949–L1952, L1961 | Pending | [03.01](evidence/03.01.md) checked both runtimes for precision, conversions, warning boundaries, rounding and reversal arithmetic. Verify real stock, confirmation, receipt, payment and replay paths with Room and sync. |
+| L1972–L1973 | Pending | [03.01](evidence/03.01.md) checked cutoff history, delayed events and calendar deadlines. Verify real overdue balances, reports, exports and device sync. |
 | L2042, L2060 | Pending | [01.06](evidence/01.06.md) exercised the 55/56-day boundaries, hidden basket counts and repeatable reveals. Check the 57-day boundary, unchanged issued blocks, three actual rankings, metric examples and checkout cap. |
 | L2084 | Pending | [02.04](evidence/02.04.md) verified local PostgreSQL migrations, rollback, retry and missing history files. Room, populated shop upgrades, interruptions and pending sync require 10.03. |
-| L2088 | Pending | Preview navigation, fonts, language and accessibility exercised. Repeat on revised text and real enrollment, checkout and protected flows. |
+| L2088 | Pending | Preview navigation, fonts, language and revised checkout accessibility exercised. Repeat on real enrollment, checkout and protected flows. |
 | L2089 | Pending | [Shared low-stock fixture](../research/fixtures/low-stock.csv) and [domain checks](Architecture.md) cover the rule. Verify real Home, Stock and Hisab AI after sync. |
 | L2092 | Pending | [02.04](evidence/02.04.md) checked profile separation and local database permissions. Verify actual hosted HTTPS, database TLS, deployment, self-hosting and restores at P16. |
 | L2095–L2096 | Pending | [Name and license inventory](Identity_and_Licenses.md) and local APK checks exist. Recheck availability, clearance, final dependencies, notices and signed APK. |
@@ -84,18 +86,18 @@ These results retain the original [PV01–PV13 steps and inputs](Preview_Scenari
 | PV01 | F06, F08, F12, F13 · D-A1, D-C1, D-H1, D-K1 | Completed | [02.05](evidence/P01_P02_History.md) · API 26 setup, navigation and offline retry. |
 | PV02 | F08, F14 · D-H1, D-M1 | Completed | [02.06](evidence/P01_P02_History.md#L37) · Bangla first on English settings, mixed text, digits and currency. |
 | PV03 | F08, F13 · D-H1, D-M1 | Completed | [02.07](evidence/P01_P02_History.md) and [02.10](evidence/02.10/README.md) · Restart, language change in the cart and review, retained inputs. |
-| PV04 | F08, F14 · D-A1, D-H1 | Completed | [Original Android checks](evidence/P01_P02_History.md#L25) · Local clean build, lint, tests and missing translation failures. [02.08](evidence/02.08.md) distinguishes the hosted Android pass on `f438ff1` from the current local work. |
+| PV04 | F08, F14 · D-A1, D-H1 | Completed | [Original Android checks](evidence/P01_P02_History.md#L25) · Local clean build, lint, tests and missing translation failures. [Both hosted workflows](evidence/02.08.md#hosted-verification) passed on `dfe892c`, including both missing-key cases. |
 | PV05 | F12, F14 · D-C1, D-M1, D-M3, D-M4 | Completed | [02.09](Preview_Scenarios.md#preview-checks) · Separate ID, bilingual sample labels, reset and artifact isolation. |
 | PV06 | F08, F13 · D-H1, D-E5 | Completed | [02.10](evidence/02.10/README.md) · Five destinations and starting totals in both languages. |
 | PV07 | F01, F02, F04, F05, F08, F22, F23 · D-E1.2, D-D1.1, D-D3, D-A3.13, D-G2 | Completed | [02.10](evidence/02.10/README.md) · Tea at ৳100, cash ৳60 and ৳40 remaining. |
 | PV08 | F02, F03, F04, F05, F23 · D-G2, D-D3 | Completed | [02.10](evidence/02.10/README.md) · Two Rahims, explicit selection and cancellation without effects. |
 | PV09 | F02, F03, F05, F13, F22, F23 · D-D3, D-E5, D-A3.13 | Completed | [02.10](evidence/02.10/README.md) · Confirm once, reconcile totals and see simulated waiting state. |
 | PV10 | F08, F13, F16 · D-H2, D-A3.4, D-G5 | Completed | [02.10](evidence/02.10/README.md) · Scripted Hisab AI answer and report agree. |
-| PV11 | F06, F07, F08, F12, F13 · D-H1, D-F3 | Completed | [Earlier A15 TalkBack](evidence/02.10/TalkBack.md) · Reading order and one-handed use checked. Original voice skipped Bangla. Google Bangla voice read the labels. |
+| PV11 | F06, F07, F08, F12, F13 · D-H1, D-F3 | Completed | [A15 TalkBack retest](evidence/02.10/TalkBack.md#revised-preview-on-31-december-2026) · Revised reading order checked. Owner heard Bangla labels and ৳৪০ with Google Bangla. Original voice skipped Bangla. |
 | PV12 | F03, F05, F12, F13, F16 · D-H1, D-M4 | Completed | [02.10](evidence/02.10/README.md) · Repeated reset restores fictional stock and balances and keeps language. |
-| PV13 | F08, F12, F13, F14 · D-H1, D-K1, D-M1 | Completed | [02.11 review 1](evidence/02.11/README.md) · Owner completed the earlier A15 walkthrough. Revised design and payment text checked on the offline emulator including enlarged text. |
+| PV13 | F08, F12, F13, F14 · D-H1, D-K1, D-M1 | Completed | [02.11 review 1](evidence/02.11/README.md) · Owner completed the earlier A15 walkthrough. Revised design and payment text checked on the emulator with enlarged text and on the A15 at 100% text. |
 
-**Pending on the revised build** — Repeat the A15 walkthrough and TalkBack with the revised labels. The later Hisab AI rename had translation and APK label checks. No fresh owner acceptance or voice result is inferred. Follow the [six reviews](../HISAB_Build_Roadmap.md#testing-and-six-owner-reviews) at P02, P04, P07, P09, P13 and P16. Reviews 2–6 are future.
+**Revised build** — The [29 December A15 check](evidence/02.11/README.md#galaxy-a15-recheck-on-29-december) covered both languages, payment explanations, accessibility labels, Hisab AI and reset. [Owner approval](evidence/02.11/README.md#owner-approval-on-31-december-2026) and live TalkBack verification closed P02 on 31 December. Follow the [six reviews](../HISAB_Build_Roadmap.md#testing-and-six-owner-reviews) at P02, P04, P07, P09, P13 and P16. Reviews 2–6 are future.
 
 ## Research
 

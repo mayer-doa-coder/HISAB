@@ -3,8 +3,14 @@ import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { join, sep } from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
+import { Temporal } from "@js-temporal/polyfill";
 import { loadMigrations, migrate, openDatabase } from "../src/database.ts";
 import { modules } from "../src/modules/index.ts";
+import {
+  createCalendar,
+  loadCalendar,
+  scheduleStart,
+} from "../src/modules/shops/calendar.ts";
 import { startService } from "../src/service.ts";
 import { localPostgres } from "../tools/local-postgres.ts";
 
@@ -182,6 +188,68 @@ test("02.04 isolated PostgreSQL cluster", async (t) => {
       } finally {
         await app.close();
       }
+    },
+  );
+
+  await t.test(
+    "shop cutoffs survive reload and stay isolated across shops and environments",
+    async () => {
+      const now = Temporal.Instant.from("2026-12-21T19:00Z");
+      const client = await testPool.connect();
+      try {
+        await client.query("BEGIN");
+        await client.query(
+          "INSERT INTO hisab.shop_settings (shop_id,timezone) VALUES ('a','Asia/Dhaka')",
+        );
+        await createCalendar(client, "b", "Asia/Dhaka", "04:00");
+        await scheduleStart(client, "a", now, "2026-12-23", "04:00");
+        await assert.rejects(
+          scheduleStart(client, "a", now, "2026-12-22", "05:00"),
+          RangeError,
+        );
+        await client.query("COMMIT");
+      } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+      } finally {
+        client.release();
+      }
+      await migrate(testPool, target);
+      const a = await loadCalendar(testPool, "a");
+      const b = await loadCalendar(testPool, "b");
+      assert.equal(a.dateEvent(now).businessDate, "2026-12-22");
+      assert.equal(b.dateEvent(now).businessDate, "2026-12-21");
+      assert.equal(
+        a.dateEvent(now.add({ hours: 24 })).businessDate,
+        "2026-12-22",
+      );
+      assert.equal(
+        a.dateEvent(now.add({ hours: 27 })).businessDate,
+        "2026-12-23",
+      );
+      const defaults = await testPool.query(
+        "SELECT currency, amount_warning_poisha, quantity_warning_scaled FROM hisab.shop_settings WHERE shop_id='a'",
+      );
+      assert.deepEqual(defaults.rows, [
+        {
+          currency: "BDT",
+          amount_warning_poisha: "10000000",
+          quantity_warning_scaled: "1000000",
+        },
+      ]);
+      await assert.rejects(loadCalendar(devPool, "a"), RangeError);
+      await assert.rejects(
+        testPool.query(
+          "INSERT INTO hisab.shop_day_changes VALUES ('a','2026-12-23','08:00')",
+        ),
+        { code: "23505" },
+      );
+      await assert.rejects(
+        testPool.query(
+          "INSERT INTO hisab.shop_day_changes VALUES ('a','2026-12-24','24:00')",
+        ),
+        { code: "23514" },
+      );
     },
   );
 
